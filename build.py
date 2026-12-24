@@ -185,8 +185,8 @@ UPSTREAM_URLS = upstream_urls()
 # 升级上游时由 tools/bump_upstream.py 连同版本号一起改写。
 UPSTREAM_BUNDLE_ASSET = "agent2api-server-linux-{arch}.tar.gz"
 UPSTREAM_BUNDLE_SHA256 = {
-    "amd64": "a00d3fd9f744703f41ba4dd7cd38712d95139bec7dba50b8d23a6bebe0aa4ef5",
-    "arm64": "e2240b06123b43460464b8f3b13a7801861dea136947ecb28ac8722499fc54a7",
+    "amd64": "524510eedb14c6cc296b184beae1ea15ee0c68b5aa9fe6463e6da6df2c64adfa",
+    "arm64": "e9fab3aebcabc3c5fcfe1046a53358b301cd4d2eaeec7af9d5b064b0a5403df0",
 }
 
 # --- 上游产物形态：有官方包用官方包，没有就从 tag 源码编 ---
@@ -209,7 +209,7 @@ UPSTREAM_BUNDLE_SHA256 = {
 # 面板钉子 UPSTREAM_UI_SHA256 改由 bump 按源码重算后写入。
 UPSTREAM_MODE_RELEASE = "release"
 UPSTREAM_MODE_SOURCE = "source"
-UPSTREAM_BUNDLE_MODE = "source"
+UPSTREAM_BUNDLE_MODE = "release"
 # 包内二进制名（解包后即叫这个名，无需改名）与包内 UI 目录名。
 UPSTREAM_BUNDLE_BIN = "agent2api-server"
 UPSTREAM_BUNDLE_UI = "ui"
@@ -275,7 +275,7 @@ def bundle_urls(arch, tag=None):
 # 这是一个**漂移探针**：取上游面板后按此哈希核对，本地也核对已提交的副本。
 # 上游若改动面板（哪怕只改一个字节），这里立刻构建期失败，逼我们人工确认
 # 「面板形态是否还是 fngateway 能改写的那一种」，而不是等到真机上白屏才发现。
-UPSTREAM_UI_SHA256 = "1f7c284a9b3f82c9d03a661826d55d4ff1bd4890f69533ab3b7f2455a5a4aadf"
+UPSTREAM_UI_SHA256 = "a9a380a971df17cd8db1e8196ba9d1a7478d8ff678689d680bdd0c55113ab26c"
 
 # app/ui 下属于本项目、**不属于**上游 WebUI 的条目（同步时不能被上游覆盖）。
 #
